@@ -671,6 +671,173 @@
     .flipcard.flipped .flip-back { visibility:visible; }
     .flipcard .flip-ph i { max-width:86%; line-height:1.5; }
     @media (prefers-reduced-motion:reduce) { .flipcard .flip-face { transition:none; } }
+
+    /* ── Help card: plain sentences, easy to read ───────────── */
+    #guide { font-family:var(--f-body); width:330px; padding:16px 18px 13px; }
+    #guide .g-head { font-family:var(--f-display); font-size:0.95rem; font-weight:600; letter-spacing:0.3px; color:#ffffff; margin-bottom:10px; }
+    #guide li { font-size:0.86rem; line-height:1.45; letter-spacing:0; color:#cfe3f2; }
+    #guide li b { font-weight:700; }
+    #guide em { font-weight:600; }
+    #guide .g-foot { font-family:var(--f-body); letter-spacing:0; font-size:0.8rem; }
+    #g-sound { font-family:var(--f-body); letter-spacing:0; font-size:0.75rem; }
+    #g-chip { font-family:var(--f-body); letter-spacing:0.5px; font-size:0.8rem; font-weight:500; }
+    .g-link { background:none; border:none; padding:0; font:inherit; font-size:0.8rem; color:#8eeaff; cursor:pointer;
+      text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(142,234,255,0.4); }
+    .g-link:hover { color:#ffffff; text-decoration-color:#ffffff; }
+
+    /* ── Welcome card: the first thing you can act on ──────── */
+    #welcome {
+      position:fixed; left:50%; bottom:calc(36px + env(safe-area-inset-bottom)); z-index:46;
+      width:min(580px, calc(100vw - 24px)); padding:20px 22px 16px; border-radius:16px;
+      background:rgba(4,12,24,0.9); border:1px solid rgba(127,231,255,0.25);
+      -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+      box-shadow:0 20px 60px -24px #000, 0 0 30px -16px #00d4ff;
+      font-family:var(--f-body); color:var(--ink-2);
+      opacity:0; transform:translate(-50%,14px); pointer-events:none; transition:opacity 0.5s, transform 0.5s;
+    }
+    #welcome.show { opacity:1; transform:translate(-50%,0); pointer-events:auto; }
+    #welcome .w-hi { font-family:var(--f-display); font-size:1.3rem; font-weight:600; color:#ffffff; margin-bottom:4px; }
+    #welcome .w-txt { font-size:0.92rem; line-height:1.55; margin-bottom:14px; }
+    #welcome .w-btns { display:flex; flex-wrap:wrap; gap:8px; }
+    #welcome .w-btns button {
+      display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:22px; cursor:pointer;
+      border:1.5px solid var(--c); color:#ffffff; font-family:var(--f-display); font-weight:600; font-size:0.88rem; letter-spacing:0.5px;
+      background:rgba(255,255,255,0.04); background:color-mix(in srgb, var(--c) 12%, transparent); transition:background 0.2s, transform 0.2s;
+    }
+    #welcome .w-btns button:hover { background:color-mix(in srgb, var(--c) 30%, transparent); transform:translateY(-1px); }
+    #welcome .w-k { font-family:var(--f-mono); font-size:0.65rem; padding:1px 6px; border-radius:4px; background:var(--c); color:#04080f; }
+    #welcome .w-foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; margin-top:14px; padding-top:11px; border-top:1px solid rgba(255,255,255,0.08); }
+
+    /* ── "Read as a page" under the name ─────────────────────── */
+    #quick-read {
+      display:inline-flex; align-items:center; gap:10px; text-decoration:none; pointer-events:auto; margin-top:16px;
+      padding:11px 20px; border-radius:10px; cursor:pointer;
+      background:#ffffff; color:#04080f; border:none;
+      font-family:var(--f-body); font-size:0.95rem; font-weight:600; letter-spacing:0.1px;
+      box-shadow:0 8px 28px -8px rgba(0,212,255,0.55), 0 0 0 1px rgba(255,255,255,0.3);
+      transition:transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    #quick-read .qr-arrow { transition:transform 0.2s; }
+    #quick-read:hover { background:#e6f9ff; transform:translateY(-1px); box-shadow:0 12px 34px -8px rgba(0,212,255,0.8), 0 0 0 1px #ffffff; }
+    #quick-read:hover .qr-arrow { transform:translateX(3px); }
+
+    /* ── Previous / next at the bottom of every section ─────── */
+    #panel-body .pnav { display:flex; gap:10px; margin-top:2.4rem; padding-top:18px; border-top:1px solid rgba(255,255,255,0.1); }
+    #panel-body .pnav button {
+      flex:1; background:none; border:1px solid rgba(255,255,255,0.14); border-radius:10px; padding:10px 14px; cursor:pointer;
+      color:var(--ink); font-family:var(--f-display); font-size:0.95rem; font-weight:500; text-align:left; transition:border-color 0.2s, background 0.2s;
+    }
+    #panel-body .pnav button.next { text-align:right; }
+    #panel-body .pnav button:hover { border-color:var(--accent); background:rgba(255,255,255,0.03); }
+    #panel-body .pnav small { display:block; font-family:var(--f-mono); font-size:0.62rem; letter-spacing:2px; color:var(--ink-3); margin-bottom:2px; }
+
+
+    @media (max-width:768px) {
+      #welcome { bottom:calc(82px + env(safe-area-inset-bottom)); padding:16px 16px 12px; }
+      #welcome .w-hi { font-size:1.12rem; }
+      #welcome .w-txt { font-size:0.84rem; margin-bottom:12px; }
+      #welcome .w-btns button { font-size:0.8rem; padding:7px 12px; }
+      #welcome .w-k { display:none; }
+      #quick-read { margin-top:10px; font-size:0.84rem; padding:9px 15px; }
+      #go-home { top:calc(126px + env(safe-area-inset-top)); }
+      #guide { top:calc(130px + env(safe-area-inset-top)); width:auto; }
+      #guide li { font-size:0.8rem; }
+      #panel-body .pnav button { font-size:0.85rem; padding:9px 11px; }
+    }
+
+    /* ── Station labels: easier to spot (all screens) ───────── */
+    .slabel {
+      font-size:0.95rem; padding:8px 18px 8px 8px; border-width:2px;
+      background:rgba(4,10,20,0.94); background:color-mix(in srgb, var(--c) 20%, rgba(4,10,20,0.95));
+    }
+    .slabel > span:nth-child(2) { color:#ffffff; text-shadow:0 0 10px var(--c); }
+    .slabel .sl-num { min-width:28px; height:24px; font-size:0.74rem; }
+    .slabel .sl-d { color:#d6e6f2; opacity:0.75; }
+    .slabel.edge { opacity:0.95; }
+    .slabel { transition:background 0.2s, transform 0.2s, opacity 0.35s; }
+
+    /* ── Phones: quieter, clearer ──────────────────────────── */
+    #fly-btn { display:none; }
+    @media (hover:none) {
+      body:not(.fly-on) #stick, body:not(.fly-on) #lift { display:none !important; }
+      body.fly-on #stick, body.fly-on #lift { bottom:calc(136px + env(safe-area-inset-bottom)); }
+      #fly-btn {
+        display:block; position:fixed; left:14px; bottom:calc(78px + env(safe-area-inset-bottom)); z-index:44;
+        padding:9px 16px; border-radius:20px; border:1.5px solid rgba(157,255,154,0.6); background:rgba(4,12,24,0.88);
+        color:#d8ffd6; font-family:var(--f-body); font-size:0.82rem; font-weight:600; transition:opacity 0.3s;
+      }
+      #fly-btn.off { opacity:0; pointer-events:none; }
+      body.fly-on #fly-btn { background:#9dff9a; color:#04080f; border-color:#9dff9a; }
+    }
+    @media (max-width:768px) {
+      #robot-say, #mini-say { display:none !important; }          /* no chatter on small screens */
+      .slabel { font-size:0.8rem; letter-spacing:1.5px; padding:6px 13px 6px 6px; gap:7px; }
+      .slabel .sl-num { min-width:22px; height:20px; font-size:0.62rem; }
+      .slabel .sl-d { display:none; }
+      .slabel.edge > span:nth-child(2) { display:inline; }        /* keep the name even when pinned to the edge */
+      .slabel.edge { padding:5px 11px 5px 5px; }
+      #nav {
+        background:rgba(3,8,16,0.95); border-top:1px solid rgba(127,231,255,0.16);
+        padding:12px 4px calc(30px + env(safe-area-inset-bottom));
+      }
+      .nav-dot::after { font-family:var(--f-body); font-size:0.64rem; font-weight:500; letter-spacing:0.3px; color:#b4cbdc; top:18px; }
+      .nav-dot.active::after { color:#ffffff; }
+    }
+    /* welcome buttons: always one row */
+    #welcome { width:min(660px, calc(100vw - 24px)); }
+    #welcome .w-btns { display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; }
+    #welcome .w-btns button { justify-content:center; padding:9px 6px; white-space:nowrap; }
+    @media (max-width:768px) {
+      #welcome .w-btns { gap:5px; }
+      #welcome .w-btns button { font-size:0.7rem; padding:8px 2px; letter-spacing:0; border-width:1.5px; }
+    }
+    /* ── Bottom tab bar on laptops too ─────────────────────── */
+    #nav-hint {
+      position:fixed; left:50%; transform:translateX(-50%); bottom:calc(84px + env(safe-area-inset-bottom)); z-index:40;
+      font-family:var(--f-body); font-size:0.8rem; color:#9fbcd2; white-space:nowrap; pointer-events:none;
+      opacity:0; transition:opacity 0.5s, left 0.5s;
+    }
+    #nav-hint.show { opacity:1; }
+    @media (min-width:769px) {
+      #nav {
+        left:50%; top:auto; bottom:22px; transform:translateX(-50%); flex-direction:row; gap:4px; padding:6px;
+        background:rgba(4,10,20,0.84); border:1px solid rgba(127,231,255,0.18); border-radius:16px;
+        -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:0 16px 40px -18px #000;
+        transition:opacity 0.3s, left 0.5s;
+      }
+      .nav-dot {
+        width:auto; height:auto; border:none; border-radius:11px; padding:9px 16px;
+        display:flex; align-items:center; gap:9px; background:transparent; box-shadow:none;
+      }
+      .nav-dot::before { content:''; position:static; inset:auto; width:8px; height:8px; border-radius:50%; background:var(--c); box-shadow:0 0 8px var(--c); }
+      .nav-dot::after {
+        content:attr(data-label); position:static; transform:none; left:auto; top:auto;
+        font-family:var(--f-body); font-size:0.88rem; font-weight:500; letter-spacing:0.2px; color:#cfe3f2; opacity:1;
+      }
+      .nav-dot:hover { background:rgba(255,255,255,0.07); border:none; box-shadow:none; }
+      .nav-dot:hover::after { color:#ffffff; }
+      .nav-dot.active { background:rgba(255,255,255,0.1); background:color-mix(in srgb, var(--c) 24%, transparent); border:none; box-shadow:none; }
+      .nav-dot.active::after { color:#ffffff; }
+      .nav-dot.nav-home { margin:0 0 0 6px; border:none; border-left:1px solid rgba(255,255,255,0.12); border-radius:0 11px 11px 0; }
+      .nav-dot.nav-home::before { background:transparent; border:1.5px solid var(--c); box-shadow:none; width:7px; height:7px; }
+      /* while a section is open on the right, centre the bar in the space that's left */
+      /* a section is open: the panel has its own previous / next, so the bar steps aside unless there's room */
+      body.reading #nav { opacity:0; pointer-events:none; transition:opacity 0.3s; }
+      @media (min-width:1400px) {
+        body.reading #nav { opacity:1; pointer-events:auto; left:calc((100vw - min(640px,46vw) - 48px) / 2); transform:translateX(-50%); }
+      }
+      #telemetry { left:auto; right:28px; bottom:28px; transform:none; }
+      #welcome { bottom:calc(118px + env(safe-area-inset-bottom)); }
+      #zoom-out { bottom:96px; }
+      #focus-tip { bottom:146px; }
+    }
+    @media (max-width:768px) {
+      #nav-hint { bottom:calc(76px + env(safe-area-inset-bottom)); font-size:0.72rem; }
+      body.fly-on #nav-hint { opacity:0; }
+    }
+    /* column labels are anchored by their left edge, so hovering one never knocks it out of line */
+    .slabel.edge, .slabel.edge.hot { transform:translate(0,-50%) scale(0.86); transform-origin:left center; }
+    .slabel.edge:hover { transform:translate(0,-50%) scale(0.95); }
   </style>
 </head>
 <body>
@@ -685,16 +852,18 @@
 <div id="header">
   <h1>ELLIE CHANG</h1>
   <p>CS + DATA SCIENCE &nbsp;·&nbsp; UOFT</p>
+  <a id="quick-read" href="read.html">Read as a normal page <span class="qr-arrow">→</span></a>
 </div>
 
 <nav id="nav">
-  <div class="nav-dot" data-station="0" data-label="ABOUT" data-m="ABOUT"></div>
-  <div class="nav-dot" data-station="1" data-label="RESEARCH" data-m="RESEARCH"></div>
-  <div class="nav-dot" data-station="2" data-label="INDUSTRY" data-m="INDUSTRY"></div>
-  <div class="nav-dot" data-station="3" data-label="PROJECTS" data-m="PROJECTS"></div>
-  <div class="nav-dot" data-station="4" data-label="CONTACT" data-m="CONTACT"></div>
-  <div class="nav-dot nav-home" id="nav-home" data-label="HOME BASE" data-m="HOME"></div>
+  <div class="nav-dot" data-station="0" data-label="About" data-m="ABOUT"></div>
+  <div class="nav-dot" data-station="1" data-label="Research" data-m="RESEARCH"></div>
+  <div class="nav-dot" data-station="2" data-label="Industry" data-m="INDUSTRY"></div>
+  <div class="nav-dot" data-station="3" data-label="Projects" data-m="PROJECTS"></div>
+  <div class="nav-dot" data-station="4" data-label="Contact" data-m="CONTACT"></div>
+  <div class="nav-dot nav-home" id="nav-home" data-label="Home" data-m="HOME"></div>
 </nav>
+<div id="nav-hint"><span class="desktop-only">Click one to fly there</span><span class="touch-only">Tap one to fly there</span></div>
 
 <div id="hint">
   <span class="desktop-only">CLICK A STATION &nbsp;·&nbsp; KEYS <span class="kbd">1</span>–<span class="kbd">5</span> &nbsp;·&nbsp; <span class="kbd">ESC</span> TO CLOSE</span>
@@ -703,22 +872,33 @@
 <div id="labels"></div>
 <div id="telemetry"></div>
 <div id="guide">
-  <button id="g-min" aria-label="Hide tips">–</button>
-  <div class="g-head">UNIT-E:// <span>HOW TO EXPLORE</span></div>
+  <button id="g-min" aria-label="Close help">×</button>
+  <div class="g-head">Getting around</div>
   <ul>
-    <li><b style="color:#8eeaff">✦</b><span><em>Drag</em> to look, <span class="desktop-only">scroll</span><span class="touch-only">pinch</span> to zoom</span></li>
-    <li><b style="color:#00d4ff">◉</b><span><em class="tap">Click</em> an outpost to fly there</span></li>
-    <li class="desktop-only"><b style="color:#9dff9a">▲</b><span><em>W A S D</em> to fly it yourself</span></li>
-    <li class="touch-only"><b style="color:#9dff9a">▲</b><span>Use the <em>stick</em> to fly it yourself</span></li>
-    <li><b style="color:#ffcf7a">♪</b><span><em class="tap">Click</em> the robots or the piano</span></li>
+    <li><b style="color:#00d4ff">•</b><span><em class="tap">Click</em> one of the coloured labels to open that section. The robot will fly you over.</span></li>
+    <li><b style="color:#8eeaff">•</b><span><em>Drag</em> to look around, <span class="desktop-only">scroll</span><span class="touch-only">pinch</span> to zoom.</span></li>
+    <li class="desktop-only"><b style="color:#9dff9a">•</b><span>You can fly yourself with <em>W A S D</em>. Space goes up, Shift goes down.</span></li>
+    <li class="touch-only"><b style="color:#9dff9a">•</b><span>Want to steer? Tap <em>Fly</em> at the bottom left for a joystick.</span></li>
+    <li><b style="color:#ffcf7a">•</b><span>The little robots, the planets and the piano all do something when you <span class="tap-lc">click</span> them.</span></li>
+    <li class="desktop-only"><b style="color:#ff7ac8">•</b><span>Lost? <em>H</em> brings you home, <em>Esc</em> closes whatever is open.</span></li>
   </ul>
-  <div class="g-foot"><span class="desktop-only">E / space ↑ · Q / shift ↓ · H home</span><button id="g-sound">♪ SOUND ON</button></div>
+  <div class="g-foot"><a id="g-read" class="g-link" href="read.html">Read it as a normal page</a><button id="g-sound">♪ Sound on</button></div>
 </div>
-<button id="g-chip" aria-label="Show tips">? TIPS</button>
+<button id="g-chip" aria-label="Show help">? Help</button>
+<div id="welcome" role="dialog" aria-label="Welcome">
+  <p class="w-hi">Hi, I'm Ellie.</p>
+  <p class="w-txt">This is my portfolio, built as a little space station. Each glowing platform is one part of it. Pick one and my robot will take you there.</p>
+  <div class="w-btns" id="w-btns"></div>
+  <div class="w-foot">
+    <button id="w-explore" class="g-link">I'd rather look around first</button>
+    <a id="w-read" class="g-link" href="read.html">Just show me everything on one page</a>
+  </div>
+</div>
 <div id="rl-hud"><canvas id="rl-hud-c" width="512" height="300"></canvas></div>
-<button id="zoom-out">← BACK TO UNIT-E</button>
+<button id="zoom-out">← ZOOM BACK OUT</button>
 <div id="focus-tip"></div>
 <button id="go-home">⌂ FLY BACK TO BASE</button>
+<button id="fly-btn" type="button">✈ Fly</button>
 <div id="stick" aria-label="Flight stick"><div id="stick-knob"></div></div>
 <div id="lift"><button id="lift-up" aria-label="Climb">▲</button><button id="lift-dn" aria-label="Dive">▼</button></div>
 <div id="mini-say"><span class="say-tag" id="mini-tag"></span><span id="mini-text"></span></div>
@@ -2939,11 +3119,12 @@ var PIANO_OPEN_LINES = ['OH! YOU FOUND THE PIANO. PLAY SOMETHING?', 'ELLIE PLAYS
 function setSound(on) {
   soundOn = on;
   if (pianoMaster) pianoMaster.gain.setTargetAtTime(on ? 0.8 : 0, AC.currentTime, 0.05);
-  var b = document.getElementById('g-sound'); if (b) { b.textContent = on ? '♪ SOUND ON' : '♪ SOUND OFF'; b.classList.toggle('off', !on); }
+  var b = document.getElementById('g-sound'); if (b) { b.textContent = on ? '♪ Sound on' : '♪ Sound off'; b.classList.toggle('off', !on); }
 }
 ['pointerdown','keydown'].forEach(function(ev){ document.addEventListener(ev, function(){ audioInit(); }, {passive:true}); });
 
 function openPiano() {
+  hideWelcome();
   if (panelOpen) closePanel();
   if (typeof camFocus !== 'undefined' && camFocus) unfocusCam();
   if (emote) endEmote();
@@ -3199,9 +3380,10 @@ function updateDeepSpace(dt){
       if (dx*dx+dz*dz<12 && Math.abs(robot.alt-st.py)<3) name=st.label+' OUTPOST'; }
     teleEl.innerHTML=name+' &nbsp;·&nbsp; VEL <b>'+sp.toFixed(1)+'</b> &nbsp;·&nbsp; ALT <b>'+(robot.alt>=0?'+':'')+robot.alt.toFixed(1)+'</b>';
     teleEl.classList.toggle('show', booted && !camFocus && !pianoOpen && !panelShown);
-    var ctlOff=!booted || panelShown || !!camFocus || pianoOpen;
+    var ctlOff=!booted || panelShown || !!camFocus || pianoOpen || welcomeOn;
     document.getElementById('stick').classList.toggle('off', ctlOff); document.getElementById('lift').classList.toggle('off', ctlOff);
-    goHomeEl.classList.toggle('show', booted && !camFocus && !pianoOpen && !robot.homing && rp.x*rp.x+rp.z*rp.z > 9.7*9.7);
+    document.getElementById('fly-btn').classList.toggle('off', ctlOff);
+    goHomeEl.classList.toggle('show', booted && guideMin && !(panelShown && isMobileLayout()) && !camFocus && !pianoOpen && !robot.homing && rp.x*rp.x+rp.z*rp.z > 9.7*9.7);
   }
 }
 
@@ -3758,6 +3940,7 @@ function rlPlan(R){
   return act;
 }
 function focusMap(){
+  hideWelcome();
   if (panelOpen) closePanel();
   if (pianoOpen) unfocusCam();
   camFocus = MAP_FOCUS;
@@ -4383,6 +4566,7 @@ function updateTaskGreet(mr, dt) {
 var camFocus = null, camYaw = 0;
 var zoomBtn = document.getElementById('zoom-out');
 function focusMini(mr) {
+  hideWelcome();
   if (panelOpen) closePanel();
   camFocus = mr;
   zoomBtn.classList.add('show');
@@ -5046,35 +5230,57 @@ renderer.domElement.addEventListener('mousemove', function(e) {
 var activeIdx=null, panelOpen=false, panelShown=false, dockLock=null;
 var panelEl=document.getElementById('panel');
 
-function navigateTo(idx) {
+// instant = swap the panel straight away (used by previous / next), the robot flies over behind it
+function navigateTo(idx, instant) {
+  hideWelcome();
   unfocusCam();
   if (emote) endEmote();
-  activeIdx=idx; panelOpen=true; panelShown=false; dockLock=idx;
-  panelEl.classList.remove('open');
+  activeIdx=idx; panelOpen=true; dockLock=idx;
   document.querySelectorAll('.nav-dot[data-station]').forEach(function(d,i){d.classList.toggle('active',i===idx);});
   document.getElementById('hint').style.opacity='0';
   var st=stationObjs[idx], px=st.data.px, pz=st.data.pz;
   var len=Math.sqrt(px*px+pz*pz), nx=-px/len, nz=-pz/len;
-  robotSay('NAVIGATING → ' + st.data.label + ' ...', 6);
+  if (instant) {
+    robot.moveTo(px+nx*1.35, pz+nz*1.35, px, pz, null, st.data.py);
+    openPanel(st.data);
+    return;
+  }
+  panelShown=false;
+  panelEl.classList.remove('open');
+  robotSay('ON MY WAY TO ' + st.data.label + '.', 6);
   robot.moveTo(px+nx*1.35, pz+nz*1.35, px, pz, function(){openPanel(st.data);}, st.data.py);
 }
 
-function openPanel(data) {
-  document.getElementById('panel-eyebrow').textContent=data.eyebrow;
-  document.getElementById('panel-eyebrow').style.color=data.hex;
-  document.getElementById('panel-title').textContent=data.title;
-  document.getElementById('panel-body').innerHTML=data.body;
+function fillPanel(eyebrow, hex, title, html) {
+  var eb=document.getElementById('panel-eyebrow');
+  eb.textContent=eyebrow; eb.style.color=hex;
+  document.getElementById('panel-title').textContent=title;
+  document.getElementById('panel-body').innerHTML=html;
   panelEl.scrollTop=0;
   loadPhotos(panelEl);
-  panelEl.style.setProperty('--accent', data.hex);
+  panelEl.style.setProperty('--accent', hex);
   panelEl.classList.add('open'); panelShown=true;
   document.getElementById('reading-veil').classList.add('on');
-  // frame the arrival: outpost ahead, UNIT-E in the foreground (unless you're steering the view yourself)
-  if (gt-camRig.lastInput>1.5) { camRig.uYaw=Math.atan2(data.px,data.pz)+Math.PI+0.5; camRig.uPitch=0.24; camRig.uDist=Math.min(camRig.uDist,7.5); }
-  robotSay(STATION_LINES[data.id] || 'ARRIVED.', 3.5);
 }
 
-var CLOSE_LINES = ['STANDING BY. WHERE TO NEXT?', 'PANEL STOWED. THE VIEW IS ALL YOURS.', 'PICK ANOTHER BEACON WHEN YOU ARE READY.'];
+// previous / next buttons at the bottom of a section
+function sectionNav(idx) {
+  var n=STATIONS.length, p=STATIONS[(idx+n-1)%n], q=STATIONS[(idx+1)%n];
+  return '<div class="pnav">'
+    + '<button type="button" data-go="'+((idx+n-1)%n)+'"><small>← PREVIOUS</small>'+p.label.charAt(0)+p.label.slice(1).toLowerCase()+'</button>'
+    + '<button type="button" class="next" data-go="'+((idx+1)%n)+'"><small>NEXT →</small>'+q.label.charAt(0)+q.label.slice(1).toLowerCase()+'</button>'
+    + '</div>';
+}
+
+function openPanel(data) {
+  var idx=STATIONS.indexOf(data);
+  fillPanel(data.eyebrow, data.hex, data.title, data.body + sectionNav(idx));
+  // frame the arrival: outpost ahead, UNIT-E in the foreground (unless you're steering the view yourself)
+  if (gt-camRig.lastInput>1.5) { camRig.uYaw=Math.atan2(data.px,data.pz)+Math.PI+0.5; camRig.uPitch=0.24; camRig.uDist=Math.min(camRig.uDist,7.5); }
+  robotSay(STATION_LINES[data.id] || 'HERE WE ARE.', 3.5);
+}
+
+var CLOSE_LINES = ['WHERE TO NEXT?', 'OK. PICK ANOTHER ONE WHENEVER YOU LIKE.', 'I WILL WAIT HERE.'];
 function closePanel() {
   panelEl.classList.remove('open');
   document.querySelectorAll('.nav-dot[data-station]').forEach(function(d){d.classList.remove('active');});
@@ -5133,22 +5339,33 @@ function loadPhotos(root) {
 }
 // photo card: one click flips to the other picture, the next flips back
 panelEl.addEventListener('click', function(e){
+  var go = e.target.closest ? e.target.closest('[data-go]') : null;
+  if (!go) return;
+  var g = go.getAttribute('data-go');
+  if (g === 'close') closePanel(); else navigateTo(parseInt(g), true);
+});
+panelEl.addEventListener('click', function(e){
   var card = e.target.closest ? e.target.closest('.flipcard') : null;
   if (!card) return;
   card.setAttribute('aria-pressed', card.classList.toggle('flipped') ? 'true' : 'false');
 });
 document.getElementById('reading-veil').addEventListener('click', closePanel);  // tap the blurred scene to go back
 
+document.querySelectorAll('.nav-dot').forEach(function(dot){
+  dot.style.setProperty('--c', dot.dataset.station!==undefined ? STATIONS[+dot.dataset.station].hex : '#8eeaff');
+  dot.setAttribute('role','button'); dot.setAttribute('tabindex','0'); dot.setAttribute('aria-label', dot.dataset.label);
+  dot.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); dot.click(); } });
+});
 document.querySelectorAll('.nav-dot[data-station]').forEach(function(dot){
   dot.addEventListener('click',function(){navigateTo(parseInt(dot.dataset.station));});
 });
 
 document.addEventListener('keydown', function(e) {
-  if(e.key>='1'&&e.key<='5') navigateTo(parseInt(e.key)-1);
+  if(e.key>='1'&&e.key<='5'&&!pianoOpen) navigateTo(parseInt(e.key)-1, panelShown);
   else if(e.key==='Escape') { if(camFocus) unfocusCam(); else if(panelOpen) closePanel(); }
   else if((e.key==='h'||e.key==='H') && !pianoOpen && !e.metaKey && !e.ctrlKey) goHomeBase();
-  else if(e.key==='ArrowRight'&&activeIdx!==null) navigateTo((activeIdx+1)%5);
-  else if(e.key==='ArrowLeft'&&activeIdx!==null)  navigateTo((activeIdx+4)%5);
+  else if(e.key==='ArrowRight'&&activeIdx!==null) navigateTo((activeIdx+1)%5, panelShown);
+  else if(e.key==='ArrowLeft'&&activeIdx!==null)  navigateTo((activeIdx+4)%5, panelShown);
 });
 
 (function(){
@@ -5179,20 +5396,19 @@ var booted = false, idleWait = 999, idleIdx = 0;
 var _sv = new THREE.Vector3();
 
 var TAP = IS_TOUCH ? 'TAP' : 'CLICK';
+// Tips UNIT-E gives while you're idle at base: the useful ones first, the fun ones later
 var IDLE_LINES = [
-  TAP + ' A GLOWING OUTPOST. I WILL FLY US THERE.',
-  'DRAG TO LOOK AROUND. SPACE GOES ALL THE WAY ROUND.',
-  IS_TOUCH ? 'TAP A GLOWING LABEL TO START.' : 'TIP: PRESS KEYS 1–5 TO TELEPORT ME.',
-  TAP + ' ME. I KNOW SEVEN MOVES.',
-  IS_TOUCH ? 'THE STICK FLIES ME. THE ARROWS CLIMB AND DIVE.' : 'W A S D FLIES ME. SPACE CLIMBS, SHIFT DIVES.',
-  'THE PLANETS ARE CLICKABLE. I CHECKED.',
-  'THAT PIANO IS REAL. GO ON, PLAY SOMETHING.',
-  'SHOOTING STARS CAN BE CAUGHT. I BELIEVE IN YOU.',
-  TAP + ' EMPTY SKY TO PLOT YOUR OWN STARS.',
-  TAP + ' A LITTLE BOT TO ZOOM IN ON ITS WORK.',
-  'RESEARCH STATION RECOMMENDED. PROBABILITY OF INTEREST: 0.97',
-  'THAT GAS GIANT BELOW US? WE ARE IN ITS ORBIT.',
-  'STATUS: JETPACK FUELED. AWAITING INPUT.'
+  TAP + ' ONE OF THE COLOURED LABELS AND I WILL FLY YOU THERE.',
+  'DRAG ANYWHERE TO LOOK AROUND.',
+  IS_TOUCH ? 'TAP FLY TO STEER ME YOURSELF.' : 'YOU CAN ALSO FLY ME YOURSELF WITH W A S D.',
+  'IN A HURRY? "READ AS A PAGE" IS UNDER ELLIE\'S NAME.',
+  TAP + ' ME IF YOU WANT TO SEE A DANCE.',
+  TAP + ' ONE OF THE SMALL ROBOTS TO SEE WHAT IT IS WORKING ON.',
+  'THE PIANO ACTUALLY PLAYS. TRY IT.',
+  'SHOOTING STARS CAN BE CAUGHT. THEY ARE QUICK THOUGH.',
+  TAP + ' EMPTY SKY TO DRAW YOUR OWN STARS.',
+  'THE PLANETS DO SOMETHING TOO.',
+  IS_TOUCH ? 'IF YOU GET LOST, HOME IS IN THE BAR AT THE BOTTOM.' : 'IF YOU GET LOST, PRESS H AND I WILL COME HOME.'
 ];
 var STATION_LINES = {
   about:    'LOADING PROFILE: ELLIE.EXE ... DONE.',
@@ -5264,31 +5480,76 @@ function placeRobotBubble() {
 // ─── Label projection ─────────────────────────────────────────────────────────
 
 var _lv = new THREE.Vector3();
+// Stations in view: the label floats over the outpost. Stations out of view: their labels line up
+// in one tidy column on the left, in section order, so you can always click straight to them.
+var EDGE_SCALE = 0.86;                               // matches .slabel.edge in the CSS
+var labelT = 0;
 function updateLabels() {
+  var now = performance.now()/1000;                  // real time, so the glide speed doesn't depend on frame rate
+  var ldt = Math.min(0.25, Math.max(0, now - labelT)); labelT = now;
+  var ease = 1 - Math.exp(-11*ldt);
   var W=window.innerWidth, H=window.innerHeight, rp=robot.root.position, hide=!!camFocus || !booted, mob=isMobileLayout();
-  var padL=mob ? 10 : 178, padR=(panelShown && !mob) ? W-panelEl.offsetWidth-40 : W-10;
-  stationObjs.forEach(function(st) {
+  var items=[], column=[];
+  stationObjs.forEach(function(st, si) {
     st.group.getWorldPosition(_lv);
     var d=Math.round(Math.sqrt((_lv.x-rp.x)*(_lv.x-rp.x)+(_lv.y-rp.y)*(_lv.y-rp.y)+(_lv.z-rp.z)*(_lv.z-rp.z)));
     if (d!==st.lastD) { st.lastD=d; st.distEl.textContent=d<3 ? '' : d+' m'; st.w=0; }
     _lv.y+=2.25; _lv.project(camera);
-    var nx=_lv.x, ny=_lv.y, behind=_lv.z>1;
-    if (behind) { nx=-nx; ny=-ny; }
-    var off=behind || Math.abs(nx)>0.93 || ny>0.84 || ny<-0.8;
-    if (off) {                                   // slide it to the edge, in the direction you'd have to turn
-      var m=Math.max(Math.abs(nx)/0.9, Math.abs(ny)/0.78, 0.001);
-      nx/=m; ny/=m;
+    var k=st.wasOff ? 0.07 : 0;                     // a little hysteresis so a label at the very edge doesn't flicker in and out
+    var nx=_lv.x, ny=_lv.y, off=_lv.z>1 || Math.abs(nx)>0.93-k || ny>0.84-k || ny<-0.8+k;
+    if (off!==st.wasOff) { st.wasOff=off; st.labelEl.classList.toggle('edge', off); st.w=0; st.switchT=now; }
+    if (!st.w) { st.w=st.labelEl.offsetWidth||150; st.h=st.labelEl.offsetHeight||34; }
+    var hidden=hide || (panelShown && (mob || si!==activeIdx));   // reading: only its own label stays (none on phones, the sheet has the title)
+    var o={st:st, hidden:hidden, off:off, w:st.w, h:st.h};
+    if (off) { if (!hidden) column.push(o); }
+    else {
+      o.lx=(nx+1)/2*W; o.ly=(-ny+1)/2*H;
+      o.cx=o.lx; o.cy=o.cy0=o.ly - st.h/2 - 16;     // labels hang above their point, on a 16px stem
     }
-    st.labelEl.classList.toggle('edge', off);
-    var lx=(nx+1)/2*W, ly=(-ny+1)/2*H;
-    if (off) {
-      if (!st.w) st.w=st.labelEl.offsetWidth||150;
-      lx=Math.max(padL+st.w/2, Math.min(padR-st.w/2, lx));
-      ly=Math.max(118, Math.min(H-96, ly));
+    items.push(o);
+  });
+
+  // the column: left-aligned, stacked, centred in the space between the header and the bottom bar
+  var gap=mob ? 8 : 10, left=mob ? 12 : 26, top=mob ? 150 : 170, bottom=H-(mob ? 110 : 120);
+  var total=column.reduce(function(a,o){ return a + o.h*EDGE_SCALE + gap; }, -gap);
+  var y=Math.max(top, (top+bottom)/2 - total/2);
+  column.forEach(function(o){
+    var hh=o.h*EDGE_SCALE;
+    o.lx=left; o.ly=y + hh/2; o.cx=left + o.w*EDGE_SCALE/2; o.cy=o.cy0=o.ly; o.fixed=true;   // lx = left edge (see .slabel.edge)
+    y+=hh+gap;
+  });
+
+  // keep floating labels off each other and off the column (column labels never move)
+  var live=items.filter(function(o){ return !o.hidden; });
+  for (var it=0; it<14; it++) {
+    var moved=false;
+    for (var i=0;i<live.length;i++) for (var j=i+1;j<live.length;j++) {
+      var A=live[i], B=live[j];
+      if (A.fixed && B.fixed) continue;
+      var aw=A.fixed ? A.w*EDGE_SCALE : A.w, bw=B.fixed ? B.w*EDGE_SCALE : B.w;
+      var ah=A.fixed ? A.h*EDGE_SCALE : A.h, bh=B.fixed ? B.h*EDGE_SCALE : B.h;
+      var ox=(aw+bw)/2+8-Math.abs(A.cx-B.cx), dy=B.cy-A.cy, oy=(ah+bh)/2+6-Math.abs(dy);
+      if (ox>0 && oy>0) {
+        var sg=dy>0 ? 1 : (dy<0 ? -1 : 1);
+        if (A.fixed) B.cy+=sg*oy; else if (B.fixed) A.cy-=sg*oy; else { A.cy-=sg*oy/2; B.cy+=sg*oy/2; }
+        moved=true;
+      }
     }
-    st.labelEl.style.left=lx+'px'; st.labelEl.style.top=ly+'px';
-    st.labelEl.style.opacity=hide?'0':'';
-    st.labelEl.style.pointerEvents=hide?'none':'';
+    if (!moved) break;
+  }
+
+  items.forEach(function(o){
+    var st=o.st;
+    if (o.hidden && o.off) { st.labelEl.style.opacity='0'; st.labelEl.style.pointerEvents='none'; return; }
+    var tx=o.lx, ty=o.ly + (o.cy-o.cy0);
+    // glide for half a second after switching between floating and the column; otherwise follow exactly
+    var gliding=now-(st.switchT||-9)<0.6 || o.off;
+    if (st.px===undefined || !gliding) { st.px=tx; st.py=ty; }
+    else { st.px+=(tx-st.px)*ease; st.py+=(ty-st.py)*ease; }
+    if (!o.off) st.py=Math.max(70, Math.min(H-(mob ? 70 : 96), st.py));
+    st.labelEl.style.left=st.px+'px'; st.labelEl.style.top=st.py+'px';
+    st.labelEl.style.opacity=o.hidden?'0':'';
+    st.labelEl.style.pointerEvents=o.hidden?'none':'';
   });
 }
 
@@ -5379,6 +5640,7 @@ function startPilot(){
   if (camFocus) unfocusCam();
   if (emote) endEmote();
   if (panelOpen) closePanel();
+  hideWelcome();
   robot.state='pilot'; robot.target=null; robot.onDone=null; robot.homing=false;
   var h=robot.root.rotation.y;                       // carry over whatever speed it already had
   robot.vx=Math.sin(h)*robot.curSpeed; robot.vz=Math.cos(h)*robot.curSpeed; robot.vy=0;
@@ -5811,14 +6073,47 @@ function animate() {
 }
 
 // ─── Guide ────────────────────────────────────────────────────────────────────
-var guideEl = document.getElementById('guide'), chipEl = document.getElementById('g-chip'), guideMin = false;
-if (IS_TOUCH) document.querySelectorAll('#guide .tap').forEach(function(e){ e.textContent = 'Tap'; });
+// The help card starts closed. New visitors get the welcome card instead, which asks
+// one question (where do you want to go?) rather than listing every control up front.
+var guideEl = document.getElementById('guide'), chipEl = document.getElementById('g-chip'), guideMin = true;
+guideEl.classList.add('min');
+if (IS_TOUCH) {
+  document.querySelectorAll('#guide .tap').forEach(function(e){ e.textContent = 'Tap'; });
+  document.querySelectorAll('#guide .tap-lc').forEach(function(e){ e.textContent = 'tap'; });
+}
 function setGuideMin(on) { guideMin = on; guideEl.classList.toggle('min', on); }
 document.getElementById('g-min').addEventListener('click', function(e){ e.stopPropagation(); setGuideMin(true); });
-chipEl.addEventListener('click', function(e){ e.stopPropagation(); setGuideMin(false); });
+chipEl.addEventListener('click', function(e){ e.stopPropagation(); hideWelcome(); setGuideMin(false); });
 document.getElementById('g-sound').addEventListener('click', function(e){ e.stopPropagation(); audioInit(); setSound(!soundOn); });
+
+document.getElementById('fly-btn').addEventListener('click', function(e){
+  e.stopPropagation();
+  var on = document.body.classList.toggle('fly-on');
+  this.textContent = on ? '✕ Done' : '✈ Fly';
+});
+
+var welcomeEl = document.getElementById('welcome'), welcomeOn = false;
+(function(){
+  var box = document.getElementById('w-btns');
+  STATIONS.forEach(function(s, i){
+    var b = document.createElement('button'); b.type = 'button';
+    b.style.setProperty('--c', s.hex);
+    b.innerHTML = (IS_TOUCH ? '' : '<span class="w-k">' + (i+1) + '</span>') + s.label.charAt(0) + s.label.slice(1).toLowerCase();
+    b.addEventListener('click', function(e){ e.stopPropagation(); navigateTo(i); });
+    box.appendChild(b);
+  });
+})();
+function showWelcome() { welcomeOn = true; welcomeEl.classList.add('show'); }
+function hideWelcome() { if (!welcomeOn) return; welcomeOn = false; welcomeEl.classList.remove('show'); }
+document.getElementById('w-explore').addEventListener('click', function(e){
+  e.stopPropagation(); hideWelcome(); setGuideMin(false);       // chose to explore: now the controls are useful
+});
+
 function updateGuide() {
-  var busy = panelOpen || !!camFocus;
+  if (welcomeOn && camRig.dragging && camRig.moved) hideWelcome();   // started looking around on their own
+  var busy = panelOpen || !!camFocus || welcomeOn;
+  document.getElementById('nav-hint').classList.toggle('show', booted && !busy && !pianoOpen);
+  document.body.classList.toggle('reading', panelShown && !isMobileLayout());
   guideEl.classList.toggle('away', busy);
   chipEl.classList.toggle('show', guideMin && !busy);
 }
@@ -5835,8 +6130,11 @@ setTimeout(function(){
   document.getElementById('nav').classList.add('show');
   document.getElementById('hint').classList.add('show');
   guideEl.classList.add('show');
-  if (isMobileLayout()) setTimeout(function(){ if (!guideMin) setGuideMin(true); }, 9000);   // phones: tuck it away so the stage is visible
-  setTimeout(function(){ booted = true; if(!say.active && !panelOpen) robotSay('WELCOME ABOARD. DRAG TO LOOK AROUND.', 2.6); }, 900);
+  setTimeout(function(){
+    booted = true;
+    if (!panelOpen && !camFocus && !pianoOpen) showWelcome();
+    if (!say.active && !panelOpen) robotSay('HI! PICK A SECTION AND I WILL TAKE YOU THERE.', 3.2);
+  }, 900);
 },1400);
 </script>
 </body>
