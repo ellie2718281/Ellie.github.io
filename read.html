@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Ellie Chang</title>
+  <meta name="description" content="Ellie Chang: Computer Science and Data Science at the University of Toronto. Research in computer vision and how neural networks see.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#ffffff; --soft:#f6f7f9; --line:#e7e9ee;
+      --ink:#0f1419; --ink-2:#3b4552; --ink-3:#6b7684;
+      --accent:#1f5eff;
+      /* the section colours of the 3D site collapse into one accent here */
+      --about:var(--accent); --research:var(--accent); --industry:var(--accent); --projects:var(--accent); --contact:var(--accent);
+      --f-display:'Inter',system-ui,-apple-system,sans-serif;
+      --f-body:'Inter',system-ui,-apple-system,sans-serif;
+      --f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:72px; }
+    body { background:var(--bg); color:var(--ink-2); font-family:var(--f-body); font-size:16.5px; line-height:1.7; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    strong { color:var(--ink); font-weight:600; }
+    ::selection { background:#dbe5ff; }
+
+    /* top bar */
+    .bar { position:sticky; top:0; z-index:10; background:rgba(255,255,255,0.88); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+    .bar-in { max-width:880px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; gap:28px; }
+    .bar-name { font-weight:600; color:var(--ink); text-decoration:none; margin-right:auto; letter-spacing:-0.2px; }
+    .bar nav { display:flex; gap:24px; }
+    .bar nav a { text-decoration:none; font-size:0.88rem; color:var(--ink-3); transition:color 0.15s; }
+    .bar nav a:hover { color:var(--ink); }
+    .bar-3d { text-decoration:none; font-size:0.84rem; font-weight:500; color:#fff; background:var(--ink); white-space:nowrap; padding:7px 14px; border-radius:8px; transition:background 0.15s; }
+    .bar-3d:hover { background:var(--accent); }
+
+    main { max-width:880px; margin:0 auto; padding:0 32px; }
+
+    /* intro */
+    .hero { display:grid; grid-template-columns:1fr 200px; gap:56px; align-items:center; padding:96px 0 80px; }
+    .hero.nophoto { grid-template-columns:1fr; }
+    .hero h1 { font-weight:600; font-size:clamp(2.5rem,6vw,3.6rem); line-height:1.05; color:var(--ink); letter-spacing:-1.8px; }
+    .hero .sub { font-size:1rem; font-weight:500; color:var(--ink-3); margin:12px 0 24px; }
+    .hero p.lead { font-size:1.12rem; line-height:1.65; max-width:36em; color:var(--ink-2); }
+    .links { display:flex; flex-wrap:wrap; gap:10px; margin-top:30px; }
+    .links a { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-size:0.9rem; font-weight:500; color:var(--ink); padding:8px 14px; border:1px solid var(--line); border-radius:8px; transition:border-color 0.15s, background 0.15s; }
+    .links a:hover { border-color:var(--ink); }
+    .links a:first-child { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .links a:first-child:hover { background:var(--accent); border-color:var(--accent); }
+    .links a span { color:var(--ink-3); font-size:0.85em; }
+    .links a:first-child span { color:#b9c3d0; }
+    .photo { aspect-ratio:1; border-radius:50%; overflow:hidden; background:var(--soft); border:1px solid var(--line); }
+    .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* sections */
+    section { padding:64px 0; border-top:1px solid var(--line); }
+    .label { font-size:0.78rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+    section h2 { font-weight:600; font-size:1.75rem; color:var(--ink); letter-spacing:-0.6px; margin-bottom:36px; }
+
+    .entry { display:grid; grid-template-columns:150px 1fr; gap:32px; padding:26px 0; border-top:1px solid var(--line); }
+    .entry:first-of-type { border-top:none; padding-top:0; }
+    .when { font-size:0.85rem; color:var(--ink-3); padding-top:2px; font-variant-numeric:tabular-nums; }
+    .entry h3 { font-weight:600; font-size:1.08rem; color:var(--ink); line-height:1.4; letter-spacing:-0.2px; }
+    .org { font-size:0.93rem; color:var(--ink-3); margin:2px 0 10px; }
+    .entry p + p { margin-top:10px; }
+    .stack { font-family:var(--f-mono); font-size:0.74rem; color:var(--ink-3); margin-top:4px; }
+    .gh { display:inline-block; margin-top:14px; font-size:0.9rem; font-weight:500; color:var(--accent); text-decoration:none; }
+    .gh:hover { text-decoration:underline; text-underline-offset:3px; }
+    .media { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+    .media img { width:100%; border-radius:8px; border:1px solid var(--line); display:block; background:var(--soft); }
+    .media.one { grid-template-columns:1fr; }
+
+    .about-text { max-width:38em; margin-bottom:36px; }
+    .about-text p + p { margin-top:14px; }
+    .skills { display:flex; flex-wrap:wrap; gap:8px; }
+    .skills span { font-size:0.84rem; color:var(--ink); padding:5px 11px; border-radius:6px; background:var(--soft); border:1px solid var(--line); }
+
+    .contact-big { font-size:clamp(1.3rem,4vw,1.8rem); font-weight:600; letter-spacing:-0.5px; color:var(--ink); text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:2px; }
+    .contact-big:hover { color:var(--accent); }
+
+    footer { max-width:880px; margin:0 auto; padding:28px 32px 48px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:0.85rem; color:var(--ink-3); border-top:1px solid var(--line); }
+    footer a { color:var(--ink-2); text-underline-offset:3px; }
+
+    @media (max-width:720px) {
+      body { font-size:16px; }
+      .bar nav { display:none; }
+      .bar-in, main { padding-left:20px; padding-right:20px; }
+      .hero { grid-template-columns:1fr; gap:28px; padding:56px 0 52px; }
+      .photo { width:104px; order:-1; }
+      section { padding:48px 0; }
+      section h2 { font-size:1.5rem; margin-bottom:24px; }
+      .entry { grid-template-columns:1fr; gap:4px; }
+      .media { grid-template-columns:1fr; }
+      footer { padding:24px 20px 40px; }
+    }
+    @media print {
+      .bar, .photo, .media, .links a span { display:none; }
+      body { font-size:10.5pt; }
+      .hero, section { padding:20px 0; }
+      .links a { border:none; padding:0; background:none !important; color:var(--ink) !important; }
+      .entry { break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="bar-name" href="#top">Ellie Chang</a>
+    <nav>
+      <a href="#research">Research</a>
+      <a href="#industry">Industry</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="bar-3d" href="index.html">Open the 3D version</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div>
+      <h1>Hi, I'm Ellie.</h1>
+      <div class="sub">Computer Science + Data Science, University of Toronto</div>
+      <p class="lead">I'm curious how machines see and how they learn. I research how deep neural networks process visual information and how that compares to human perception. I also study why vision-language models lose their grasp of the 3D world when the viewpoint changes.</p>
+      <div class="links">
+        <a href="mailto:ellie.chang@mail.utoronto.ca"><span>✉</span> ellie.chang@mail.utoronto.ca</a>
+        <a href="https://github.com/0507ellie" target="_blank" rel="noopener"><span>⌥</span> GitHub</a>
+        <a href="https://www.linkedin.com/in/ellie-chang-428b27244/" target="_blank" rel="noopener"><span>in</span> LinkedIn</a>
+      </div>
+    </div>
+    <div class="photo" id="photo"><img data-photo="1" alt="Ellie Chang"></div>
+  </div>
+
+  <section id="about" style="--c:var(--about)">
+    <div class="label">About</div>
+    <h2>A bit about me</h2>
+    <div class="about-text">
+      <p>I'm a third-year at the <strong>University of Toronto</strong> studying Computer Science and Data Science.</p>
+      <p>Most of my work sits between computer vision and perception: what models actually learn from images, and where that matches or breaks from how people see.</p>
+    </div>
+    <div class="label" style="margin-bottom:12px;color:var(--ink-3)">Skills</div>
+    <div class="skills">
+      <span>Python</span><span>C++</span><span>Java</span><span>R</span><span>SQL</span><span>JavaScript</span>
+      <span>PyTorch</span><span>Scikit-learn</span><span>OpenCV</span><span>Isaac Sim</span>
+      <span>NumPy</span><span>Pandas</span><span>Matplotlib</span>
+      <span>Git</span><span>Linux</span><span>Flask</span><span>FFmpeg</span>
+    </div>
+  </section>
+
+  <section id="research" style="--c:var(--research)">
+    <div class="label">Research</div>
+    <h2>Academic work</h2>
+
+    <div class="entry">
+      <div class="when">Sep 2026 – now</div>
+      <div>
+        <h3>Research Team Lead</h3>
+        <div class="org">UTMIST · University of Toronto Machine Intelligence Student Team</div>
+        <p>Investigating how <strong>vision-language models</strong> keep consistent representations of objects and spatial relationships across <strong>viewpoint change</strong>.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">May 2026 – now</div>
+      <div>
+        <h3>Research Intern</h3>
+        <div class="org">Prof. Sven Dickinson's Lab, UofT</div>
+        <p>Investigating whether deep neural networks show human-like <strong>Gestalt grouping</strong> under naturalistic visual stimuli. Supervised by Prof. Sven Dickinson and Dr. Matthias Tangemann.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">Sep 2025 – Apr 2026</div>
+      <div>
+        <h3>Data Scientist</h3>
+        <div class="org">Dr. Duncan Lab</div>
+        <p>Analyzed <strong>eye-tracking data</strong> from clinical visual-search tasks. Benchmarked DNN attention models against human fixation patterns to evaluate explanatory power. Supervised by Dr. Duncan and PhD candidate Thomas Biba.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">Sep 2025 – Apr 2026</div>
+      <div>
+        <h3>Computational Research Assistant</h3>
+        <div class="org">Dr. Kang Lee Lab</div>
+        <p>Computer vision methods for children's behavioural analysis. Reproduced the AFCNN emotion classifier at <strong>92% accuracy</strong>, and built a SAM3-based temporal state machine for peeking and gaze-shift detection. Supervised by Dr. Kang Lee and PhD candidate Liyuzhi Dong.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="industry" style="--c:var(--industry)">
+    <div class="label">Industry</div>
+    <h2>Industry experience</h2>
+
+    <div class="entry">
+      <div class="when">May – Aug 2025</div>
+      <div>
+        <h3>ML Intern</h3>
+        <div class="org">Mirle Automation Corp.</div>
+        <p>Built a simulation-driven imitation-learning pipeline in <strong>NVIDIA Isaac Sim</strong> for robotic FOUP detection. Trained <strong>YOLOv11 and RF-DETR</strong> to <strong>95% accuracy</strong>, looked into multi-view stereo for 3D reconstruction, and built annotation tools that convert between COCO, YOLO and Pascal VOC.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">Feb – May 2025</div>
+      <div>
+        <h3>Student Researcher</h3>
+        <div class="org">RBC Borealis</div>
+        <p>Real-time <strong>English-to-ASL translation</strong>: a multimodal ML system that turns YouTube subtitles into animated ASL avatar sequences. Dataset of <strong>4,400+ ASL signs</strong> from ASL Signbank and Signing Savvy, using pose estimation, OpenCV and FFmpeg.</p>
+        <a class="gh" href="https://github.com/Japleen-Kaur2409/ASLytics-RBC" target="_blank" rel="noopener">ASLytics on GitHub →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" style="--c:var(--projects)">
+    <div class="label">Projects</div>
+    <h2>Selected work</h2>
+
+    <div class="entry">
+      <div class="when">2026</div>
+      <div>
+        <h3>See-Plan-Act: Residual RL for Robot Manipulation</h3>
+        <div class="stack">Python · PyTorch · LIBERO</div>
+        <p style="margin-top:10px">Residual RL for vision-language robot manipulation on <strong>LIBERO Object</strong>. A multimodal policy with frozen <strong>ResNet18 and CLIP</strong> encoders, LoRA adapters, recurrent temporal memory and action chunking.</p>
+        <p>Task success went from <strong>47% to 71%</strong> with task-specific residual SAC specialists.</p>
+        <div class="media">
+          <img src="https://raw.githubusercontent.com/ellie2718281/see-plan-act/main/media/task0_success.gif" alt="Task 0 success rollout" loading="lazy">
+          <img src="https://raw.githubusercontent.com/ellie2718281/see-plan-act/main/media/task3_success.gif" alt="Task 3 success rollout" loading="lazy">
+        </div>
+        <a class="gh" href="https://github.com/ellie2718281/see-plan-act" target="_blank" rel="noopener">see-plan-act on GitHub →</a>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">Feb – Apr 2025</div>
+      <div>
+        <h3>UniConnect: LLM Event Recommendation</h3>
+        <div class="stack">Python · LLMs · Flask</div>
+        <p style="margin-top:10px">A full-stack UofT event aggregator built on a <strong>hierarchical tree-based model</strong>. LLM-powered scraping and a Flask interface with dynamic filtering and personalized recommendations.</p>
+        <a class="gh" href="https://github.com/Patbob123/uniConnect" target="_blank" rel="noopener">uniConnect on GitHub →</a>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">Feb – May 2025</div>
+      <div>
+        <h3>ASLytics: English-to-ASL Browser Extension</h3>
+        <div class="stack">Python · OpenCV · FFmpeg</div>
+        <p style="margin-top:10px">A YouTube browser extension that turns English captions into real-time <strong>ASL animations</strong>: caption to gloss to pose coordinates to an animated avatar, synced with the video. Built at RBC Borealis.</p>
+        <div class="media one">
+          <img src="https://raw.githubusercontent.com/Japleen-Kaur2409/ASLytics-RBC/main/assets/result.png" alt="ASLytics demo" loading="lazy">
+        </div>
+        <a class="gh" href="https://github.com/Japleen-Kaur2409/ASLytics-RBC" target="_blank" rel="noopener">ASLytics-RBC on GitHub →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="--c:var(--contact)">
+    <div class="label">Contact</div>
+    <h2>Let's talk.</h2>
+    <p style="max-width:36em;margin-bottom:24px">I'm open to research collaborations, internships, and conversations about ML, robotics and vision.</p>
+    <a class="contact-big" href="mailto:ellie.chang@mail.utoronto.ca">ellie.chang@mail.utoronto.ca</a>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Ellie Chang</span>
+  <span>This is the plain version. <a href="index.html">The 3D one is more fun.</a></span>
+</footer>
+
+<script>
+// Same photo lookup as the 3D site: finds images/photo-1 whatever the extension. Hides the frame if there's no photo.
+(function(){
+  var img = document.querySelector('img[data-photo]'), box = document.getElementById('photo');
+  var tries = [];
+  ['./images/', './', './img/'].forEach(function(d){
+    ['photo-1','photo1','photo_1','image1','image-1','image_1'].forEach(function(n){
+      ['jpg','jpeg','png','webp','JPG','PNG'].forEach(function(e){ tries.push(d + n + '.' + e); });
+    });
+  });
+  var i = 0;
+  img.onerror = function(){ i++; if (i < tries.length) img.src = tries[i]; else { box.style.display = 'none'; box.parentNode.classList.add('nophoto'); } };
+  img.src = tries[0];
+})();
+</script>
+</body>
+</html>
